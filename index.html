@@ -7,14 +7,10 @@
 
 <title>The Chess Society | Think Ahead</title>
 
-<!-- CHESS LIBRARIES -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+<!-- CHESSBOARD CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
 
 <style>
-
-/* GENERAL */
-
 * {
   margin: 0;
   padding: 0;
@@ -51,9 +47,9 @@ nav {
 nav a {
   text-decoration: none;
   color: #183c32;
-  margin-left: 22px;
+  margin-left: 20px;
   font-family: Arial, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   transition: .3s;
 }
 
@@ -114,6 +110,7 @@ h1 span {
   letter-spacing: 1px;
   display: inline-block;
   transition: .3s;
+  cursor: pointer;
 }
 
 .primary {
@@ -215,12 +212,12 @@ h1 span {
   color: #64756b;
 }
 
-/* PLAY CHESS */
+/* CHESS GAME */
 
 .play-section {
   padding: 100px 8%;
-  text-align: center;
   background: #e8e9df;
+  text-align: center;
 }
 
 .play-section h2 {
@@ -232,11 +229,12 @@ h1 span {
 .play-description {
   font-family: Arial, sans-serif;
   color: #64756b;
+  line-height: 1.8;
   margin-bottom: 35px;
 }
 
 .chess-container {
-  max-width: 520px;
+  max-width: 540px;
   width: 100%;
   margin: auto;
   padding: 25px;
@@ -258,30 +256,39 @@ h1 span {
   background-color: #b58863;
 }
 
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
 .game-status {
   color: white;
   font-family: Arial, sans-serif;
-  margin-top: 22px;
+  margin-top: 20px;
   font-size: 15px;
-  line-height: 1.6;
+  min-height: 25px;
 }
 
 .game-controls {
   display: flex;
   justify-content: center;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 10px;
   margin-top: 20px;
 }
 
 .game-controls button {
-  padding: 13px 22px;
+  padding: 13px 18px;
   background: #a47d3c;
   color: white;
   border: none;
   cursor: pointer;
   font-family: Arial, sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
   transition: .3s;
 }
@@ -290,12 +297,27 @@ h1 span {
   background: #c49a56;
 }
 
+.difficulty {
+  margin-top: 20px;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.difficulty select {
+  padding: 9px 12px;
+  margin-left: 8px;
+  border: none;
+  background: #f5f2e9;
+  color: #183c32;
+}
+
 .game-info {
   color: #dce5d9;
   font-family: Arial, sans-serif;
   font-size: 12px;
-  margin-top: 15px;
   line-height: 1.7;
+  margin-top: 18px;
 }
 
 /* JOIN */
@@ -334,16 +356,15 @@ footer {
 /* MOBILE */
 
 @media(max-width: 750px) {
-
   nav {
-    padding: 22px 5%;
+    padding: 20px 5%;
     flex-direction: column;
     gap: 20px;
   }
 
   nav a {
-    margin: 0 7px;
-    font-size: 11px;
+    margin: 0 6px;
+    font-size: 10px;
   }
 
   .hero {
@@ -377,9 +398,7 @@ footer {
   .chess-container {
     padding: 12px;
   }
-
 }
-
 </style>
 </head>
 
@@ -388,7 +407,6 @@ footer {
 <!-- NAVIGATION -->
 
 <nav>
-
   <div class="logo">♟ CHESS SOCIETY</div>
 
   <div>
@@ -398,16 +416,13 @@ footer {
     <a href="#play">PLAY</a>
     <a href="#join">JOIN</a>
   </div>
-
 </nav>
-
 
 <!-- HERO -->
 
 <section class="hero" id="home">
 
   <div>
-
     <div class="eyebrow">
       STRATEGY · INTELLIGENCE · ELEGANCE
     </div>
@@ -425,7 +440,6 @@ footer {
     </p>
 
     <div class="buttons">
-
       <a class="btn primary" href="#play">
         PLAY CHESS ↓
       </a>
@@ -433,9 +447,7 @@ footer {
       <a class="btn secondary" href="#about">
         DISCOVER MORE
       </a>
-
     </div>
-
   </div>
 
   <img
@@ -445,7 +457,6 @@ footer {
   >
 
 </section>
-
 
 <!-- ABOUT -->
 
@@ -462,7 +473,6 @@ footer {
   </p>
 
 </section>
-
 
 <!-- FEATURES -->
 
@@ -499,14 +509,12 @@ footer {
       <h3>Make Your Move</h3>
       <p>
         Put your skills into practice and challenge
-        yourself with new opponents.
+        yourself against the computer.
       </p>
     </div>
 
   </div>
-
 </section>
-
 
 <!-- PLAY CHESS -->
 
@@ -516,46 +524,54 @@ footer {
     YOUR CHESS JOURNEY STARTS HERE
   </div>
 
-  <h2>Make Your Move.</h2>
+  <h2>Challenge the Computer.</h2>
 
   <p class="play-description">
-    Play chess directly on our website.
-    Challenge a friend on the same device!
+    You are White. The computer is Black.
+    Can you defeat your opponent?
   </p>
 
   <div class="chess-container">
 
+    <div class="player-info">
+      <span>♙ YOU — WHITE</span>
+      <span>COMPUTER — BLACK ♟</span>
+    </div>
+
     <div id="chessboard"></div>
 
     <div class="game-status" id="game-status">
-      White's turn
+      YOUR TURN — WHITE ♙
+    </div>
+
+    <div class="difficulty">
+      Computer difficulty:
+
+      <select id="difficulty" onchange="changeDifficulty()">
+        <option value="1">Easy</option>
+        <option value="2" selected>Medium</option>
+        <option value="3">Hard</option>
+      </select>
     </div>
 
     <div class="game-controls">
 
-      <button onclick="undoMove()">
-        ↶ UNDO
-      </button>
+      <button onclick="undoMove()">↶ UNDO</button>
 
-      <button onclick="restartGame()">
-        ↻ RESTART
-      </button>
+      <button onclick="restartGame()">↻ RESTART</button>
 
-      <button onclick="flipBoard()">
-        ⇅ FLIP BOARD
-      </button>
+      <button onclick="flipBoard()">⇅ FLIP BOARD</button>
 
     </div>
 
     <div class="game-info">
-      White plays first. Drag your pieces to make a move.
-      Pawns promote to queens automatically.
+      Drag your white pieces to move. The computer
+      will automatically play its next move.
+      Pawn promotion is automatic to a queen.
     </div>
 
   </div>
-
 </section>
-
 
 <!-- JOIN -->
 
@@ -577,19 +593,13 @@ footer {
 
 </section>
 
-
 <!-- FOOTER -->
 
 <footer>
-
   <div>♟ THE CHESS SOCIETY</div>
-
   <div>THINK SMART. PLAY BEAUTIFULLY.</div>
-
   <div>© 2026 THE CHESS SOCIETY</div>
-
 </footer>
-
 
 <!-- JAVASCRIPT LIBRARIES -->
 
@@ -599,66 +609,252 @@ footer {
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
 
-
-<!-- CHESS GAME LOGIC -->
+<!-- CHESS ENGINE -->
 
 <script>
 
 const game = new Chess();
 
 let board = null;
-
 let orientation = 'white';
+let computerThinking = false;
+let difficulty = 2;
+let gameVersion = 0;
 
-function updateStatus() {
+const pieceValues = {
+  p: 100,
+  n: 320,
+  b: 330,
+  r: 500,
+  q: 900,
+  k: 20000
+};
 
-  const status = document.getElementById('game-status');
+function evaluateBoard() {
 
-  let message = '';
+  const position = game.board();
+  let score = 0;
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+
+      const piece = position[r][c];
+
+      if (!piece) continue;
+
+      let value = pieceValues[piece.type];
+
+      const center =
+        Math.abs(3.5 - r) +
+        Math.abs(3.5 - c);
+
+      if (piece.type !== 'k') {
+        value += (7 - center) * 3;
+      }
+
+      score += piece.color === 'w'
+        ? value
+        : -value;
+
+    }
+  }
+
+  return score;
+}
+
+function minimax(depth, alpha, beta) {
 
   if (game.in_checkmate()) {
-
-    message = 'CHECKMATE! ' +
-      (game.turn() === 'w' ? 'BLACK' : 'WHITE') +
-      ' WINS! ♛';
-
+    return game.turn() === 'w'
+      ? -100000
+      : 100000;
   }
 
-  else if (game.in_stalemate()) {
+  if (game.game_over()) return 0;
 
-    message = 'DRAW! STALEMATE.';
+  if (depth === 0) return evaluateBoard();
+
+  const moves = game.moves({ verbose: true });
+
+  if (game.turn() === 'w') {
+
+    let best = -Infinity;
+
+    for (const move of moves) {
+
+      game.move(move);
+
+      const score = minimax(
+        depth - 1,
+        alpha,
+        beta
+      );
+
+      game.undo();
+
+      best = Math.max(best, score);
+      alpha = Math.max(alpha, score);
+
+      if (beta <= alpha) break;
+
+    }
+
+    return best;
+
+  } else {
+
+    let best = Infinity;
+
+    for (const move of moves) {
+
+      game.move(move);
+
+      const score = minimax(
+        depth - 1,
+        alpha,
+        beta
+      );
+
+      game.undo();
+
+      best = Math.min(best, score);
+      beta = Math.min(beta, score);
+
+      if (beta <= alpha) break;
+
+    }
+
+    return best;
 
   }
+}
 
-  else if (game.in_draw()) {
+function findBestMove() {
 
-    message = 'GAME DRAWN!';
+  const moves = game.moves({ verbose: true });
 
-  }
+  let bestMove = null;
+  let bestScore = Infinity;
 
-  else {
+  const depth = difficulty;
 
-    message = game.turn() === 'w'
-      ? "♙ WHITE'S TURN"
-      : "♟ BLACK'S TURN";
+  for (const move of moves) {
 
-    if (game.in_check()) {
-      message += ' — CHECK!';
+    game.move(move);
+
+    const score = minimax(
+      depth - 1,
+      -Infinity,
+      Infinity
+    );
+
+    game.undo();
+
+    if (
+      score < bestScore ||
+      (
+        score === bestScore &&
+        Math.random() < 0.15
+      )
+    ) {
+
+      bestScore = score;
+      bestMove = move;
+
     }
 
   }
 
-  status.textContent = message;
+  return bestMove;
+}
 
+function computerMove() {
+
+  if (
+    game.game_over() ||
+    game.turn() !== 'b' ||
+    computerThinking
+  ) return;
+
+  computerThinking = true;
+
+  const currentVersion = gameVersion;
+
+  updateStatus();
+
+  setTimeout(function() {
+
+    if (currentVersion !== gameVersion) return;
+
+    const bestMove = findBestMove();
+
+    if (
+      bestMove &&
+      !game.game_over() &&
+      currentVersion === gameVersion
+    ) {
+
+      game.move({
+        from: bestMove.from,
+        to: bestMove.to,
+        promotion: 'q'
+      });
+
+    }
+
+    board.position(game.fen());
+
+    computerThinking = false;
+
+    updateStatus();
+
+  }, 400);
+}
+
+function updateStatus() {
+
+  const status =
+    document.getElementById('game-status');
+
+  if (game.in_checkmate()) {
+
+    status.textContent =
+      game.turn() === 'w'
+      ? 'CHECKMATE! COMPUTER WINS!'
+      : 'CHECKMATE! YOU WIN! ♕';
+
+  } else if (game.in_draw()) {
+
+    status.textContent = 'GAME DRAWN!';
+
+  } else if (computerThinking) {
+
+    status.textContent = 'COMPUTER IS THINKING... ♟';
+
+  } else if (game.in_check()) {
+
+    status.textContent =
+      game.turn() === 'w'
+      ? 'YOUR KING IS IN CHECK!'
+      : 'COMPUTER KING IS IN CHECK!';
+
+  } else {
+
+    status.textContent =
+      game.turn() === 'w'
+      ? "YOUR TURN — WHITE ♙"
+      : "COMPUTER TURN — BLACK ♟";
+
+  }
 }
 
 function onDragStart(source, piece) {
 
-  if (game.game_over()) return false;
-
   if (
-    (game.turn() === 'w' && piece.startsWith('b')) ||
-    (game.turn() === 'b' && piece.startsWith('w'))
+    game.game_over() ||
+    computerThinking ||
+    game.turn() !== 'w' ||
+    piece.startsWith('b')
   ) {
     return false;
   }
@@ -666,6 +862,10 @@ function onDragStart(source, piece) {
 }
 
 function onDrop(source, target) {
+
+  if (computerThinking || game.turn() !== 'w') {
+    return 'snapback';
+  }
 
   const move = game.move({
     from: source,
@@ -679,29 +879,46 @@ function onDrop(source, target) {
 
   updateStatus();
 
-}
-
-function onSnapEnd() {
-
-  board.position(game.fen());
-
-}
-
-function undoMove() {
-
-  if (game.history().length > 0) {
-
-    game.undo();
-
-    board.position(game.fen());
-
-    updateStatus();
-
+  if (!game.game_over()) {
+    computerMove();
   }
 
 }
 
+function onSnapEnd() {
+  board.position(game.fen());
+}
+
+function undoMove() {
+
+  if (computerThinking) return;
+
+  if (game.history().length === 0) return;
+
+  gameVersion++;
+
+  game.undo();
+
+  // Also undo the computer's response.
+
+  if (
+    game.history().length > 0 &&
+    game.turn() === 'b'
+  ) {
+    game.undo();
+  }
+
+  board.position(game.fen());
+
+  updateStatus();
+
+}
+
 function restartGame() {
+
+  gameVersion++;
+
+  computerThinking = false;
 
   game.reset();
 
@@ -713,12 +930,26 @@ function restartGame() {
 
 function flipBoard() {
 
+  if (computerThinking) return;
+
   orientation =
-    orientation === 'white' ? 'black' : 'white';
+    orientation === 'white'
+    ? 'black'
+    : 'white';
 
   board.orientation(orientation);
 
 }
+
+function changeDifficulty() {
+
+  difficulty = Number(
+    document.getElementById('difficulty').value
+  );
+
+}
+
+// CREATE BOARD
 
 board = Chessboard('chessboard', {
 
@@ -739,10 +970,10 @@ board = Chessboard('chessboard', {
 
 });
 
+// RESIZE BOARD
+
 $(window).on('resize', function() {
-
   board.resize();
-
 });
 
 updateStatus();
