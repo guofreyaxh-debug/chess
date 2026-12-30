@@ -7,7 +7,14 @@
 
 <title>The Chess Society | Think Ahead</title>
 
+<!-- CHESS LIBRARIES -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+
 <style>
+
+/* GENERAL */
+
 * {
   margin: 0;
   padding: 0;
@@ -44,17 +51,17 @@ nav {
 nav a {
   text-decoration: none;
   color: #183c32;
-  margin-left: 28px;
+  margin-left: 22px;
   font-family: Arial, sans-serif;
   font-size: 13px;
-  transition: color .3s;
+  transition: .3s;
 }
 
 nav a:hover {
   color: #a47d3c;
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .hero {
   min-height: 650px;
@@ -107,7 +114,6 @@ h1 span {
   letter-spacing: 1px;
   display: inline-block;
   transition: .3s;
-  cursor: pointer;
 }
 
 .primary {
@@ -117,7 +123,6 @@ h1 span {
 
 .primary:hover {
   background: #a47d3c;
-  transform: translateY(-3px);
 }
 
 .secondary {
@@ -138,7 +143,7 @@ h1 span {
   box-shadow: 20px 20px 0 #dce5d9;
 }
 
-/* ABOUT SECTION */
+/* ABOUT */
 
 .about {
   background: #174d3e;
@@ -161,7 +166,7 @@ h1 span {
   color: #d1ddd5;
 }
 
-/* FEATURES SECTION */
+/* FEATURES */
 
 .features {
   padding: 100px 8%;
@@ -189,10 +194,9 @@ h1 span {
 .card:hover {
   transform: translateY(-7px);
   background: #eaece2;
-  box-shadow: 0 10px 25px rgba(24, 60, 50, .08);
 }
 
-.card .number {
+.number {
   color: #a47d3c;
   font-size: 15px;
   margin-bottom: 25px;
@@ -211,12 +215,95 @@ h1 span {
   color: #64756b;
 }
 
-/* JOIN SECTION */
+/* PLAY CHESS */
+
+.play-section {
+  padding: 100px 8%;
+  text-align: center;
+  background: #e8e9df;
+}
+
+.play-section h2 {
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.play-description {
+  font-family: Arial, sans-serif;
+  color: #64756b;
+  margin-bottom: 35px;
+}
+
+.chess-container {
+  max-width: 520px;
+  width: 100%;
+  margin: auto;
+  padding: 25px;
+  background: #174d3e;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+#chessboard {
+  width: 100%;
+  margin: auto;
+}
+
+#chessboard .white-1e1d7 {
+  background-color: #f0d9b5;
+}
+
+#chessboard .black-3c85d {
+  background-color: #b58863;
+}
+
+.game-status {
+  color: white;
+  font-family: Arial, sans-serif;
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.game-controls button {
+  padding: 13px 22px;
+  background: #a47d3c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.game-controls button:hover {
+  background: #c49a56;
+}
+
+.game-info {
+  color: #dce5d9;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+/* JOIN */
 
 .join {
   padding: 90px 8%;
   text-align: center;
-  background: #e8e9df;
+  background: #f5f2e9;
 }
 
 .join h2 {
@@ -244,12 +331,12 @@ footer {
   font-size: 12px;
 }
 
-/* RESPONSIVE DESIGN */
+/* MOBILE */
 
-@media (max-width: 750px) {
+@media(max-width: 750px) {
 
   nav {
-    padding: 20px 5%;
+    padding: 22px 5%;
     flex-direction: column;
     gap: 20px;
   }
@@ -262,7 +349,6 @@ footer {
   .hero {
     grid-template-columns: 1fr;
     padding: 65px 7%;
-    gap: 40px;
   }
 
   .hero-image {
@@ -274,7 +360,8 @@ footer {
   }
 
   .about h2,
-  .join h2 {
+  .join h2,
+  .play-section h2 {
     font-size: 36px;
   }
 
@@ -286,30 +373,11 @@ footer {
     flex-direction: column;
     text-align: center;
   }
-}
 
-@media (max-width: 400px) {
-  .logo {
-    font-size: 17px;
-    letter-spacing: 2px;
+  .chess-container {
+    padding: 12px;
   }
 
-  nav a {
-    font-size: 10px;
-    margin: 0 4px;
-  }
-
-  h1 {
-    font-size: 52px;
-  }
-
-  .buttons {
-    flex-direction: column;
-  }
-
-  .btn {
-    text-align: center;
-  }
 }
 
 </style>
@@ -320,18 +388,21 @@ footer {
 <!-- NAVIGATION -->
 
 <nav>
+
   <div class="logo">♟ CHESS SOCIETY</div>
 
   <div>
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
     <a href="#features">EXPLORE</a>
+    <a href="#play">PLAY</a>
     <a href="#join">JOIN</a>
   </div>
+
 </nav>
 
 
-<!-- HERO SECTION -->
+<!-- HERO -->
 
 <section class="hero" id="home">
 
@@ -355,15 +426,12 @@ footer {
 
     <div class="buttons">
 
-      <a class="btn primary"
-         href="https://lichess.org/"
-         target="_blank"
-         rel="noopener noreferrer">
-         PLAY CHESS ↗
+      <a class="btn primary" href="#play">
+        PLAY CHESS ↓
       </a>
 
       <a class="btn secondary" href="#about">
-         DISCOVER MORE
+        DISCOVER MORE
       </a>
 
     </div>
@@ -373,19 +441,17 @@ footer {
   <img
     class="hero-image"
     src="chess-hero.png"
-    alt="White king and black queen chess pieces"
+    alt="Blue chess character wearing a red cape"
   >
 
 </section>
 
 
-<!-- ABOUT SECTION -->
+<!-- ABOUT -->
 
 <section class="about" id="about">
 
-  <div class="eyebrow">
-    THE ART OF CHESS
-  </div>
+  <div class="eyebrow">THE ART OF CHESS</div>
 
   <h2>More Than Just a Game.</h2>
 
@@ -398,7 +464,7 @@ footer {
 </section>
 
 
-<!-- FEATURES SECTION -->
+<!-- FEATURES -->
 
 <section class="features" id="features">
 
@@ -411,44 +477,30 @@ footer {
   <div class="cards">
 
     <div class="card">
-
       <div class="number">01 / LEARN</div>
-
       <h3>Learn the Game</h3>
-
       <p>
         Discover chess fundamentals, understand the pieces
         and build a strong foundation.
       </p>
-
     </div>
 
-
     <div class="card">
-
       <div class="number">02 / STRATEGIZE</div>
-
       <h3>Think Ahead</h3>
-
       <p>
         Develop your strategic thinking and learn to
         anticipate your opponent's moves.
       </p>
-
     </div>
 
-
     <div class="card">
-
       <div class="number">03 / COMPETE</div>
-
       <h3>Make Your Move</h3>
-
       <p>
         Put your skills into practice and challenge
         yourself with new opponents.
       </p>
-
     </div>
 
   </div>
@@ -456,7 +508,56 @@ footer {
 </section>
 
 
-<!-- JOIN SECTION -->
+<!-- PLAY CHESS -->
+
+<section class="play-section" id="play">
+
+  <div class="eyebrow">
+    YOUR CHESS JOURNEY STARTS HERE
+  </div>
+
+  <h2>Make Your Move.</h2>
+
+  <p class="play-description">
+    Play chess directly on our website.
+    Challenge a friend on the same device!
+  </p>
+
+  <div class="chess-container">
+
+    <div id="chessboard"></div>
+
+    <div class="game-status" id="game-status">
+      White's turn
+    </div>
+
+    <div class="game-controls">
+
+      <button onclick="undoMove()">
+        ↶ UNDO
+      </button>
+
+      <button onclick="restartGame()">
+        ↻ RESTART
+      </button>
+
+      <button onclick="flipBoard()">
+        ⇅ FLIP BOARD
+      </button>
+
+    </div>
+
+    <div class="game-info">
+      White plays first. Drag your pieces to make a move.
+      Pawns promote to queens automatically.
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- JOIN -->
 
 <section class="join" id="join">
 
@@ -470,13 +571,8 @@ footer {
     Step onto the board. Discover your next challenge.
   </p>
 
-  <a
-    class="btn primary"
-    href="https://lichess.org/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    START PLAYING ↗
+  <a class="btn primary" href="#play">
+    START PLAYING ↓
   </a>
 
 </section>
@@ -493,6 +589,165 @@ footer {
   <div>© 2026 THE CHESS SOCIETY</div>
 
 </footer>
+
+
+<!-- JAVASCRIPT LIBRARIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+
+
+<!-- CHESS GAME LOGIC -->
+
+<script>
+
+const game = new Chess();
+
+let board = null;
+
+let orientation = 'white';
+
+function updateStatus() {
+
+  const status = document.getElementById('game-status');
+
+  let message = '';
+
+  if (game.in_checkmate()) {
+
+    message = 'CHECKMATE! ' +
+      (game.turn() === 'w' ? 'BLACK' : 'WHITE') +
+      ' WINS! ♛';
+
+  }
+
+  else if (game.in_stalemate()) {
+
+    message = 'DRAW! STALEMATE.';
+
+  }
+
+  else if (game.in_draw()) {
+
+    message = 'GAME DRAWN!';
+
+  }
+
+  else {
+
+    message = game.turn() === 'w'
+      ? "♙ WHITE'S TURN"
+      : "♟ BLACK'S TURN";
+
+    if (game.in_check()) {
+      message += ' — CHECK!';
+    }
+
+  }
+
+  status.textContent = message;
+
+}
+
+function onDragStart(source, piece) {
+
+  if (game.game_over()) return false;
+
+  if (
+    (game.turn() === 'w' && piece.startsWith('b')) ||
+    (game.turn() === 'b' && piece.startsWith('w'))
+  ) {
+    return false;
+  }
+
+}
+
+function onDrop(source, target) {
+
+  const move = game.move({
+    from: source,
+    to: target,
+    promotion: 'q'
+  });
+
+  if (move === null) {
+    return 'snapback';
+  }
+
+  updateStatus();
+
+}
+
+function onSnapEnd() {
+
+  board.position(game.fen());
+
+}
+
+function undoMove() {
+
+  if (game.history().length > 0) {
+
+    game.undo();
+
+    board.position(game.fen());
+
+    updateStatus();
+
+  }
+
+}
+
+function restartGame() {
+
+  game.reset();
+
+  board.start();
+
+  updateStatus();
+
+}
+
+function flipBoard() {
+
+  orientation =
+    orientation === 'white' ? 'black' : 'white';
+
+  board.orientation(orientation);
+
+}
+
+board = Chessboard('chessboard', {
+
+  position: 'start',
+
+  draggable: true,
+
+  orientation: 'white',
+
+  pieceTheme:
+    'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
+
+  onDragStart: onDragStart,
+
+  onDrop: onDrop,
+
+  onSnapEnd: onSnapEnd
+
+});
+
+$(window).on('resize', function() {
+
+  board.resize();
+
+});
+
+updateStatus();
+
+</script>
 
 </body>
 </html>
