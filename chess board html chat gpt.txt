@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Chess Society | Think Ahead</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #f5f2e9;
+  color: #183c32;
+}
+
+/* NAVIGATION */
+
+nav {
+  min-height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #d9d7ca;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #183c32;
+  margin-left: 28px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  transition: color .3s;
+}
+
+nav a:hover {
+  color: #a47d3c;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 650px;
+  padding: 70px 8%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #a47d3c;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(55px, 7vw, 90px);
+  line-height: .98;
+  font-weight: normal;
+  margin-bottom: 28px;
+}
+
+h1 span {
+  color: #a47d3c;
+}
+
+.hero p {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #64756b;
+  max-width: 440px;
+  margin-bottom: 35px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 28px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  display: inline-block;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.primary {
+  background: #174d3e;
+  color: white;
+}
+
+.primary:hover {
+  background: #a47d3c;
+  transform: translateY(-3px);
+}
+
+.secondary {
+  border: 1px solid #174d3e;
+  color: #174d3e;
+}
+
+.secondary:hover {
+  background: #174d3e;
+  color: white;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  border-radius: 12px;
+  box-shadow: 20px 20px 0 #dce5d9;
+}
+
+/* ABOUT SECTION */
+
+.about {
+  background: #174d3e;
+  color: #f5f2e9;
+  padding: 100px 8%;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+
+.about p {
+  font-family: Arial, sans-serif;
+  line-height: 1.9;
+  max-width: 650px;
+  margin: auto;
+  color: #d1ddd5;
+}
+
+/* FEATURES SECTION */
+
+.features {
+  padding: 100px 8%;
+}
+
+.features h2 {
+  font-size: 45px;
+  font-weight: normal;
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  border: 1px solid #d9d7ca;
+  padding: 38px 28px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  background: #eaece2;
+  box-shadow: 0 10px 25px rgba(24, 60, 50, .08);
+}
+
+.card .number {
+  color: #a47d3c;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.card h3 {
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64756b;
+}
+
+/* JOIN SECTION */
+
+.join {
+  padding: 90px 8%;
+  text-align: center;
+  background: #e8e9df;
+}
+
+.join h2 {
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.join p {
+  font-family: Arial, sans-serif;
+  color: #64756b;
+  margin-bottom: 30px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #102e25;
+  color: #dce5d9;
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+
+  nav {
+    padding: 20px 5%;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 11px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+    gap: 40px;
+  }
+
+  .hero-image {
+    justify-self: center;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about h2,
+  .join h2 {
+    font-size: 36px;
+  }
+
+  .features h2 {
+    font-size: 36px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  nav a {
+    font-size: 10px;
+    margin: 0 4px;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">♟ CHESS SOCIETY</div>
+
+  <div>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#features">EXPLORE</a>
+    <a href="#join">JOIN</a>
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+  <div>
+
+    <div class="eyebrow">
+      STRATEGY · INTELLIGENCE · ELEGANCE
+    </div>
+
+    <h1>
+      Think<br>
+      Beyond<br>
+      <span>The Board.</span>
+    </h1>
+
+    <p>
+      Every move tells a story. Every decision creates
+      an opportunity. Discover the timeless art of chess
+      and challenge the way you think.
+    </p>
+
+    <div class="buttons">
+
+      <a class="btn primary"
+         href="https://lichess.org/"
+         target="_blank"
+         rel="noopener noreferrer">
+         PLAY CHESS ↗
+      </a>
+
+      <a class="btn secondary" href="#about">
+         DISCOVER MORE
+      </a>
+
+    </div>
+
+  </div>
+
+  <img
+    class="hero-image"
+    src="chess-hero.png"
+    alt="White king and black queen chess pieces"
+  >
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+  <div class="eyebrow">
+    THE ART OF CHESS
+  </div>
+
+  <h2>More Than Just a Game.</h2>
+
+  <p>
+    Chess is a world of creativity, patience and strategy.
+    Whether you're making your first move or mastering
+    advanced tactics, there's always something new to discover.
+  </p>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features" id="features">
+
+  <div class="eyebrow" style="text-align:center">
+    EXPLORE YOUR POTENTIAL
+  </div>
+
+  <h2>Master Every Move.</h2>
+
+  <div class="cards">
+
+    <div class="card">
+
+      <div class="number">01 / LEARN</div>
+
+      <h3>Learn the Game</h3>
+
+      <p>
+        Discover chess fundamentals, understand the pieces
+        and build a strong foundation.
+      </p>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="number">02 / STRATEGIZE</div>
+
+      <h3>Think Ahead</h3>
+
+      <p>
+        Develop your strategic thinking and learn to
+        anticipate your opponent's moves.
+      </p>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="number">03 / COMPETE</div>
+
+      <h3>Make Your Move</h3>
+
+      <p>
+        Put your skills into practice and challenge
+        yourself with new opponents.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- JOIN SECTION -->
+
+<section class="join" id="join">
+
+  <div class="eyebrow">
+    YOUR NEXT MOVE STARTS HERE
+  </div>
+
+  <h2>Ready to Play?</h2>
+
+  <p>
+    Step onto the board. Discover your next challenge.
+  </p>
+
+  <a
+    class="btn primary"
+    href="https://lichess.org/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    START PLAYING ↗
+  </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div>♟ THE CHESS SOCIETY</div>
+
+  <div>THINK SMART. PLAY BEAUTIFULLY.</div>
+
+  <div>© 2026 THE CHESS SOCIETY</div>
+
+</footer>
+
+</body>
+</html>
