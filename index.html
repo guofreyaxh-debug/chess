@@ -738,7 +738,27 @@ $(window).on('resize',function() {
 });
 
 updateStatus();
+const characterImages = {
+  // HEROES — WHITE
+  wK: 'pieces/captain-america.png',
+  wQ: 'pieces/captain-marvel.png',
+  wR: 'pieces/hulk.png',
+  wB: 'pieces/doctor-strange.png',
+  wN: 'pieces/spiderman.png',
+  wP: 'pieces/antman.png',
 
+  // VILLAINS — BLACK
+  bK: 'pieces/thanos.png',
+  bQ: 'pieces/hela.png',
+  bR: 'pieces/ultron.png',
+  bB: 'pieces/loki.png',
+  bN: 'pieces/green-goblin.png',
+  bP: 'pieces/chitauri.png'
+};
+
+function pieceTheme(piece) {
+  return characterImages[piece];
+}
 </script>
 
 </body>
