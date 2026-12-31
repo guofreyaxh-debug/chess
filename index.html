@@ -4,411 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marvel Chess Society | Heroes vs Villains</title>
 
-<title>The Chess Society | Think Ahead</title>
-
-<!-- CHESSBOARD CSS -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior:smooth; }
 
 body {
-  font-family: Georgia, serif;
-  background: #f5f2e9;
-  color: #183c32;
+  font-family:Georgia,serif;
+  background:#f5f2e9;
+  color:#183c32;
 }
-
-/* NAVIGATION */
 
 nav {
-  min-height: 85px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #d9d7ca;
+  min-height:80px;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #d9d7ca;
 }
 
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
+.logo { font-size:21px; font-weight:bold; letter-spacing:2px; }
 
 nav a {
-  text-decoration: none;
-  color: #183c32;
-  margin-left: 20px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  transition: .3s;
+  text-decoration:none;
+  color:#183c32;
+  margin-left:18px;
+  font:12px Arial;
 }
 
-nav a:hover {
-  color: #a47d3c;
-}
-
-/* HERO */
+nav a:hover { color:#a47d3c; }
 
 .hero {
-  min-height: 650px;
-  padding: 70px 8%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 50px;
+  min-height:600px;
+  padding:75px 8%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
 }
 
 .eyebrow {
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: #a47d3c;
-  margin-bottom: 25px;
+  font:12px Arial;
+  letter-spacing:4px;
+  color:#a47d3c;
+  margin-bottom:24px;
 }
 
 h1 {
-  font-size: clamp(55px, 7vw, 90px);
-  line-height: .98;
-  font-weight: normal;
-  margin-bottom: 28px;
+  font-size:clamp(48px,7vw,85px);
+  line-height:1;
+  font-weight:normal;
+  margin-bottom:25px;
 }
 
-h1 span {
-  color: #a47d3c;
-}
+h1 span { color:#a47d3c; }
 
 .hero p {
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.9;
-  color: #64756b;
-  max-width: 440px;
-  margin-bottom: 35px;
+  font:15px/1.9 Arial;
+  color:#64756b;
+  max-width:440px;
+  margin-bottom:30px;
 }
 
-.buttons {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
+.buttons { display:flex; gap:12px; flex-wrap:wrap; }
 
 .btn {
-  padding: 16px 28px;
-  text-decoration: none;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: 1px;
-  display: inline-block;
-  transition: .3s;
-  cursor: pointer;
+  display:inline-block;
+  padding:16px 25px;
+  text-decoration:none;
+  font:12px Arial;
+  letter-spacing:1px;
+  cursor:pointer;
 }
 
-.primary {
-  background: #174d3e;
-  color: white;
+.primary { background:#174d3e; color:white; }
+.secondary { border:1px solid #174d3e; color:#174d3e; }
+
+.primary:hover { background:#a47d3c; }
+.secondary:hover { background:#174d3e; color:white; }
+
+.hero-art {
+  background:#174d3e;
+  color:white;
+  min-height:350px;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+  box-shadow:20px 20px 0 #dce5d9;
 }
 
-.primary:hover {
-  background: #a47d3c;
-}
-
-.secondary {
-  border: 1px solid #174d3e;
-  color: #174d3e;
-}
-
-.secondary:hover {
-  background: #174d3e;
-  color: white;
-}
-
-.hero-image {
-  width: 100%;
-  max-width: 520px;
-  justify-self: end;
-  border-radius: 12px;
-  box-shadow: 20px 20px 0 #dce5d9;
-}
-
-/* ABOUT */
+.hero-art .emoji { font-size:65px; margin:15px 0; }
+.hero-art h2 { font-size:32px; font-weight:normal; }
+.hero-art p { color:#dce5d9; margin:10px 0 0; }
 
 .about {
-  background: #174d3e;
-  color: #f5f2e9;
-  padding: 100px 8%;
-  text-align: center;
+  background:#174d3e;
+  color:#f5f2e9;
+  padding:90px 8%;
+  text-align:center;
 }
 
-.about h2 {
-  font-size: 48px;
-  font-weight: normal;
-  margin-bottom: 22px;
+.about h2,.join h2 {
+  font-size:45px;
+  font-weight:normal;
+  margin-bottom:20px;
 }
 
-.about p {
-  font-family: Arial, sans-serif;
-  line-height: 1.9;
-  max-width: 650px;
-  margin: auto;
-  color: #d1ddd5;
+.about p,.join p {
+  font:15px/1.9 Arial;
+  max-width:650px;
+  margin:auto;
+  color:#d1ddd5;
 }
 
-/* FEATURES */
-
-.features {
-  padding: 100px 8%;
-}
+.features { padding:90px 8%; }
 
 .features h2 {
-  font-size: 45px;
-  font-weight: normal;
-  margin-bottom: 45px;
-  text-align: center;
+  font-size:44px;
+  text-align:center;
+  font-weight:normal;
+  margin-bottom:40px;
 }
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
 }
 
 .card {
-  border: 1px solid #d9d7ca;
-  padding: 38px 28px;
-  transition: .3s;
+  border:1px solid #d9d7ca;
+  padding:35px 25px;
+  transition:.3s;
 }
 
-.card:hover {
-  transform: translateY(-7px);
-  background: #eaece2;
-}
+.card:hover { transform:translateY(-5px); background:#eaece2; }
 
-.number {
-  color: #a47d3c;
-  font-size: 15px;
-  margin-bottom: 25px;
-}
-
-.card h3 {
-  font-size: 25px;
-  font-weight: normal;
-  margin-bottom: 15px;
-}
-
-.card p {
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.8;
-  color: #64756b;
-}
-
-/* CHESS GAME */
+.number { color:#a47d3c; font-size:13px; margin-bottom:20px; }
+.card h3 { font-size:24px; font-weight:normal; margin-bottom:15px; }
+.card p { font:14px/1.8 Arial; color:#64756b; }
 
 .play-section {
-  padding: 100px 8%;
-  background: #e8e9df;
-  text-align: center;
+  padding:85px 8%;
+  background:#e8e9df;
+  text-align:center;
 }
 
 .play-section h2 {
-  font-size: 48px;
-  font-weight: normal;
-  margin-bottom: 20px;
+  font-size:45px;
+  font-weight:normal;
+  margin-bottom:15px;
 }
 
 .play-description {
-  font-family: Arial, sans-serif;
-  color: #64756b;
-  line-height: 1.8;
-  margin-bottom: 35px;
+  font:14px/1.8 Arial;
+  color:#64756b;
+  margin-bottom:30px;
+}
+
+.team-labels {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+  color:white;
+  font:12px Arial;
 }
 
 .chess-container {
-  max-width: 540px;
-  width: 100%;
-  margin: auto;
-  padding: 25px;
-  background: #174d3e;
-  border-radius: 12px;
-  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+  max-width:550px;
+  width:100%;
+  margin:auto;
+  padding:22px;
+  background:#174d3e;
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,.12);
 }
 
-#chessboard {
-  width: 100%;
-  margin: auto;
-}
+#chessboard { width:100%; }
 
-#chessboard .white-1e1d7 {
-  background-color: #f0d9b5;
-}
+#chessboard .white-1e1d7 { background:#f0d9b5; }
+#chessboard .black-3c85d { background:#b58863; }
 
-#chessboard .black-3c85d {
-  background-color: #b58863;
-}
-
-.player-info {
-  display: flex;
-  justify-content: space-between;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  margin-bottom: 15px;
+/* Character artwork */
+#chessboard img {
+  object-fit:contain;
 }
 
 .game-status {
-  color: white;
-  font-family: Arial, sans-serif;
-  margin-top: 20px;
-  font-size: 15px;
-  min-height: 25px;
-}
-
-.game-controls {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.game-controls button {
-  padding: 13px 18px;
-  background: #a47d3c;
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.game-controls button:hover {
-  background: #c49a56;
+  color:white;
+  font:14px Arial;
+  margin-top:20px;
+  min-height:25px;
 }
 
 .difficulty {
-  margin-top: 20px;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
+  margin-top:18px;
+  color:white;
+  font:13px Arial;
 }
 
 .difficulty select {
-  padding: 9px 12px;
-  margin-left: 8px;
-  border: none;
-  background: #f5f2e9;
-  color: #183c32;
+  padding:9px 12px;
+  margin-left:8px;
+  border:none;
+  background:#f5f2e9;
+  color:#183c32;
 }
+
+.game-controls {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.game-controls button {
+  padding:13px 16px;
+  background:#a47d3c;
+  color:white;
+  border:none;
+  cursor:pointer;
+  font:11px Arial;
+  letter-spacing:1px;
+}
+
+.game-controls button:hover { background:#c49a56; }
 
 .game-info {
-  color: #dce5d9;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 18px;
+  color:#dce5d9;
+  font:12px/1.7 Arial;
+  margin-top:18px;
 }
-
-/* JOIN */
 
 .join {
-  padding: 90px 8%;
-  text-align: center;
-  background: #f5f2e9;
+  padding:85px 8%;
+  text-align:center;
 }
 
-.join h2 {
-  font-size: 48px;
-  font-weight: normal;
-  margin-bottom: 20px;
-}
-
-.join p {
-  font-family: Arial, sans-serif;
-  color: #64756b;
-  margin-bottom: 30px;
-}
-
-/* FOOTER */
+.join p { color:#64756b; margin-bottom:25px; }
 
 footer {
-  background: #102e25;
-  color: #dce5d9;
-  padding: 30px 8%;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
+  background:#102e25;
+  color:#dce5d9;
+  padding:28px 8%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font:12px Arial;
 }
 
-/* MOBILE */
-
-@media(max-width: 750px) {
-  nav {
-    padding: 20px 5%;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  nav a {
-    margin: 0 6px;
-    font-size: 10px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 65px 7%;
-  }
-
-  .hero-image {
-    justify-self: center;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .about h2,
-  .join h2,
-  .play-section h2 {
-    font-size: 36px;
-  }
-
-  .features h2 {
-    font-size: 36px;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .chess-container {
-    padding: 12px;
-  }
+@media(max-width:750px) {
+  nav { flex-direction:column; gap:18px; }
+  nav a { margin:0 5px; font-size:10px; }
+  .hero { grid-template-columns:1fr; padding:55px 7%; }
+  .hero-art { min-height:260px; }
+  .cards { grid-template-columns:1fr; }
+  .about h2,.join h2,.play-section h2,.features h2 { font-size:35px; }
+  footer { flex-direction:column; text-align:center; }
+  .chess-container { padding:12px; }
+  .team-labels { font-size:10px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
 <nav>
-  <div class="logo">♟ CHESS SOCIETY</div>
-
+  <div class="logo">♟ MARVEL CHESS SOCIETY</div>
   <div>
     <a href="#home">HOME</a>
     <a href="#about">ABOUT</a>
@@ -418,135 +291,92 @@ footer {
   </div>
 </nav>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
-
   <div>
-    <div class="eyebrow">
-      STRATEGY · INTELLIGENCE · ELEGANCE
-    </div>
-
+    <div class="eyebrow">HEROES · VILLAINS · STRATEGY</div>
     <h1>
-      Think<br>
-      Beyond<br>
-      <span>The Board.</span>
+      Choose<br>
+      Your<br>
+      <span>Side.</span>
     </h1>
-
     <p>
-      Every move tells a story. Every decision creates
-      an opportunity. Discover the timeless art of chess
-      and challenge the way you think.
+      Earth's mightiest heroes face the most powerful
+      villains in an epic battle of intelligence and strategy.
+      Every move could change the universe.
     </p>
-
     <div class="buttons">
-      <a class="btn primary" href="#play">
-        PLAY CHESS ↓
-      </a>
-
-      <a class="btn secondary" href="#about">
-        DISCOVER MORE
-      </a>
+      <a class="btn primary" href="#play">START BATTLE ↓</a>
+      <a class="btn secondary" href="#about">DISCOVER MORE</a>
     </div>
   </div>
 
-  <img
-    class="hero-image"
-    src="chess-hero.png"
-    alt="Blue chess character wearing a red cape"
-  >
-
+  <div class="hero-art">
+    <div class="eyebrow">THE ULTIMATE SHOWDOWN</div>
+    <div class="emoji">🦸 ⚔️ 🦹</div>
+    <h2>Heroes vs Villains</h2>
+    <p>One board. Two teams. One winner.</p>
+  </div>
 </section>
-
-<!-- ABOUT -->
 
 <section class="about" id="about">
-
-  <div class="eyebrow">THE ART OF CHESS</div>
-
+  <div class="eyebrow">WELCOME TO THE BATTLE</div>
   <h2>More Than Just a Game.</h2>
-
   <p>
-    Chess is a world of creativity, patience and strategy.
-    Whether you're making your first move or mastering
-    advanced tactics, there's always something new to discover.
+    Assemble your heroes, command your army and challenge
+    the villains. Chess combines creativity, patience and
+    strategy in a battle where every decision matters.
   </p>
-
 </section>
 
-<!-- FEATURES -->
-
 <section class="features" id="features">
-
   <div class="eyebrow" style="text-align:center">
-    EXPLORE YOUR POTENTIAL
+    EXPLORE YOUR POWERS
   </div>
-
   <h2>Master Every Move.</h2>
 
   <div class="cards">
-
     <div class="card">
       <div class="number">01 / LEARN</div>
-      <h3>Learn the Game</h3>
-      <p>
-        Discover chess fundamentals, understand the pieces
-        and build a strong foundation.
-      </p>
+      <h3>Assemble Your Team</h3>
+      <p>Discover your characters and learn the movements of every chess piece.</p>
     </div>
 
     <div class="card">
       <div class="number">02 / STRATEGIZE</div>
-      <h3>Think Ahead</h3>
-      <p>
-        Develop your strategic thinking and learn to
-        anticipate your opponent's moves.
-      </p>
+      <h3>Think Like a Hero</h3>
+      <p>Plan your moves, protect your king and anticipate your opponent.</p>
     </div>
 
     <div class="card">
       <div class="number">03 / COMPETE</div>
-      <h3>Make Your Move</h3>
-      <p>
-        Put your skills into practice and challenge
-        yourself against the computer.
-      </p>
+      <h3>Defeat the Villains</h3>
+      <p>Challenge the computer and fight for victory on the chessboard.</p>
     </div>
-
   </div>
 </section>
 
-<!-- PLAY CHESS -->
-
 <section class="play-section" id="play">
-
-  <div class="eyebrow">
-    YOUR CHESS JOURNEY STARTS HERE
-  </div>
-
-  <h2>Challenge the Computer.</h2>
-
+  <div class="eyebrow">THE BATTLE BEGINS</div>
+  <h2>Heroes vs Villains.</h2>
   <p class="play-description">
-    You are White. The computer is Black.
-    Can you defeat your opponent?
+    You command the heroes. The computer commands the villains.
   </p>
 
   <div class="chess-container">
 
-    <div class="player-info">
-      <span>♙ YOU — WHITE</span>
-      <span>COMPUTER — BLACK ♟</span>
+    <div class="team-labels">
+      <span>🛡️ HEROES — WHITE</span>
+      <span>VILLAINS — BLACK 🦹</span>
     </div>
 
     <div id="chessboard"></div>
 
     <div class="game-status" id="game-status">
-      YOUR TURN — WHITE ♙
+      YOUR TURN — HEROES
     </div>
 
     <div class="difficulty">
-      Computer difficulty:
-
+      Villain difficulty:
       <select id="difficulty" onchange="changeDifficulty()">
         <option value="1">Easy</option>
         <option value="2" selected>Medium</option>
@@ -555,63 +385,65 @@ footer {
     </div>
 
     <div class="game-controls">
-
       <button onclick="undoMove()">↶ UNDO</button>
-
       <button onclick="restartGame()">↻ RESTART</button>
-
       <button onclick="flipBoard()">⇅ FLIP BOARD</button>
-
     </div>
 
     <div class="game-info">
-      Drag your white pieces to move. The computer
-      will automatically play its next move.
+      Drag your white character to make a move.
+      The computer automatically responds.
       Pawn promotion is automatic to a queen.
     </div>
-
   </div>
 </section>
-
-<!-- JOIN -->
 
 <section class="join" id="join">
-
-  <div class="eyebrow">
-    YOUR NEXT MOVE STARTS HERE
-  </div>
-
-  <h2>Ready to Play?</h2>
-
-  <p>
-    Step onto the board. Discover your next challenge.
-  </p>
-
-  <a class="btn primary" href="#play">
-    START PLAYING ↓
-  </a>
-
+  <div class="eyebrow">YOUR NEXT MOVE STARTS HERE</div>
+  <h2>Ready to Battle?</h2>
+  <p>Step onto the board and lead your team to victory.</p>
+  <a class="btn primary" href="#play">START PLAYING ↓</a>
 </section>
 
-<!-- FOOTER -->
-
 <footer>
-  <div>♟ THE CHESS SOCIETY</div>
-  <div>THINK SMART. PLAY BEAUTIFULLY.</div>
-  <div>© 2026 THE CHESS SOCIETY</div>
+  <div>♟ MARVEL CHESS SOCIETY</div>
+  <div>THINK SMART. PLAY HEROICALLY.</div>
+  <div>© 2026 CHESS SOCIETY</div>
 </footer>
 
-<!-- JAVASCRIPT LIBRARIES -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
 
-<!-- CHESS ENGINE -->
-
 <script>
+
+// =====================================
+// MARVEL CHARACTER PIECE IMAGES
+// =====================================
+
+const characterImages = {
+  wK: 'pieces/captain-america.png',
+  wQ: 'pieces/captain-marvel.png',
+  wR: 'pieces/hulk.png',
+  wB: 'pieces/doctor-strange.png',
+  wN: 'pieces/spiderman.png',
+  wP: 'pieces/antman.png',
+
+  bK: 'pieces/thanos.png',
+  bQ: 'pieces/hela.png',
+  bR: 'pieces/ultron.png',
+  bB: 'pieces/loki.png',
+  bN: 'pieces/green-goblin.png',
+  bP: 'pieces/chitauri.png'
+};
+
+function pieceTheme(piece) {
+  return characterImages[piece];
+}
+
+// =====================================
+// CHESS ENGINE
+// =====================================
 
 const game = new Chess();
 
@@ -622,40 +454,33 @@ let difficulty = 2;
 let gameVersion = 0;
 
 const pieceValues = {
-  p: 100,
-  n: 320,
-  b: 330,
-  r: 500,
-  q: 900,
-  k: 20000
+  p:100,
+  n:320,
+  b:330,
+  r:500,
+  q:900,
+  k:20000
 };
 
 function evaluateBoard() {
-
   const position = game.board();
   let score = 0;
 
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
-
+  for (let r=0; r<8; r++) {
+    for (let c=0; c<8; c++) {
       const piece = position[r][c];
-
       if (!piece) continue;
 
       let value = pieceValues[piece.type];
 
       const center =
-        Math.abs(3.5 - r) +
-        Math.abs(3.5 - c);
+        Math.abs(3.5-r) + Math.abs(3.5-c);
 
       if (piece.type !== 'k') {
-        value += (7 - center) * 3;
+        value += (7-center)*3;
       }
 
-      score += piece.color === 'w'
-        ? value
-        : -value;
-
+      score += piece.color === 'w' ? value : -value;
     }
   }
 
@@ -663,87 +488,60 @@ function evaluateBoard() {
 }
 
 function minimax(depth, alpha, beta) {
-
   if (game.in_checkmate()) {
-    return game.turn() === 'w'
-      ? -100000
-      : 100000;
+    return game.turn() === 'w' ? -100000 : 100000;
   }
 
   if (game.game_over()) return 0;
 
   if (depth === 0) return evaluateBoard();
 
-  const moves = game.moves({ verbose: true });
+  const moves = game.moves({verbose:true});
 
   if (game.turn() === 'w') {
-
     let best = -Infinity;
 
     for (const move of moves) {
-
       game.move(move);
-
-      const score = minimax(
-        depth - 1,
-        alpha,
-        beta
-      );
-
+      const score = minimax(depth-1,alpha,beta);
       game.undo();
 
-      best = Math.max(best, score);
-      alpha = Math.max(alpha, score);
+      best = Math.max(best,score);
+      alpha = Math.max(alpha,score);
 
       if (beta <= alpha) break;
-
     }
 
     return best;
-
   } else {
-
     let best = Infinity;
 
     for (const move of moves) {
-
       game.move(move);
-
-      const score = minimax(
-        depth - 1,
-        alpha,
-        beta
-      );
-
+      const score = minimax(depth-1,alpha,beta);
       game.undo();
 
-      best = Math.min(best, score);
-      beta = Math.min(beta, score);
+      best = Math.min(best,score);
+      beta = Math.min(beta,score);
 
       if (beta <= alpha) break;
-
     }
 
     return best;
-
   }
 }
 
 function findBestMove() {
-
-  const moves = game.moves({ verbose: true });
+  const moves = game.moves({verbose:true});
 
   let bestMove = null;
   let bestScore = Infinity;
 
-  const depth = difficulty;
-
   for (const move of moves) {
-
     game.move(move);
 
     const score = minimax(
-      depth - 1,
+      difficulty-1,
       -Infinity,
       Infinity
     );
@@ -752,24 +550,21 @@ function findBestMove() {
 
     if (
       score < bestScore ||
-      (
-        score === bestScore &&
-        Math.random() < 0.15
-      )
+      (score === bestScore && Math.random() < 0.15)
     ) {
-
       bestScore = score;
       bestMove = move;
-
     }
-
   }
 
   return bestMove;
 }
 
-function computerMove() {
+// =====================================
+// COMPUTER TURN
+// =====================================
 
+function computerMove() {
   if (
     game.game_over() ||
     game.turn() !== 'b' ||
@@ -779,11 +574,9 @@ function computerMove() {
   computerThinking = true;
 
   const currentVersion = gameVersion;
-
   updateStatus();
 
   setTimeout(function() {
-
     if (currentVersion !== gameVersion) return;
 
     const bestMove = findBestMove();
@@ -793,114 +586,103 @@ function computerMove() {
       !game.game_over() &&
       currentVersion === gameVersion
     ) {
-
       game.move({
-        from: bestMove.from,
-        to: bestMove.to,
-        promotion: 'q'
+        from:bestMove.from,
+        to:bestMove.to,
+        promotion:'q'
       });
-
     }
 
     board.position(game.fen());
-
     computerThinking = false;
-
     updateStatus();
 
-  }, 400);
+  },400);
 }
 
-function updateStatus() {
+// =====================================
+// GAME STATUS
+// =====================================
 
-  const status =
-    document.getElementById('game-status');
+function updateStatus() {
+  const status = document.getElementById('game-status');
 
   if (game.in_checkmate()) {
-
     status.textContent =
       game.turn() === 'w'
-      ? 'CHECKMATE! COMPUTER WINS!'
-      : 'CHECKMATE! YOU WIN! ♕';
+      ? 'CHECKMATE! VILLAINS WIN!'
+      : 'CHECKMATE! HEROES WIN! 🦸';
 
   } else if (game.in_draw()) {
-
-    status.textContent = 'GAME DRAWN!';
+    status.textContent = 'BATTLE DRAWN!';
 
   } else if (computerThinking) {
-
-    status.textContent = 'COMPUTER IS THINKING... ♟';
+    status.textContent = 'VILLAINS ARE THINKING... 🦹';
 
   } else if (game.in_check()) {
-
     status.textContent =
       game.turn() === 'w'
       ? 'YOUR KING IS IN CHECK!'
-      : 'COMPUTER KING IS IN CHECK!';
+      : 'VILLAIN KING IS IN CHECK!';
 
   } else {
-
     status.textContent =
       game.turn() === 'w'
-      ? "YOUR TURN — WHITE ♙"
-      : "COMPUTER TURN — BLACK ♟";
-
+      ? 'YOUR TURN — HEROES 🛡️'
+      : 'VILLAIN TURN — BLACK 🦹';
   }
 }
 
-function onDragStart(source, piece) {
+// =====================================
+// PLAYER MOVES
+// =====================================
 
+function onDragStart(source,piece) {
   if (
     game.game_over() ||
     computerThinking ||
     game.turn() !== 'w' ||
     piece.startsWith('b')
-  ) {
-    return false;
-  }
-
+  ) return false;
 }
 
-function onDrop(source, target) {
-
+function onDrop(source,target) {
   if (computerThinking || game.turn() !== 'w') {
     return 'snapback';
   }
 
   const move = game.move({
-    from: source,
-    to: target,
-    promotion: 'q'
+    from:source,
+    to:target,
+    promotion:'q'
   });
 
-  if (move === null) {
-    return 'snapback';
-  }
+  if (move === null) return 'snapback';
 
   updateStatus();
 
   if (!game.game_over()) {
     computerMove();
   }
-
 }
 
 function onSnapEnd() {
   board.position(game.fen());
 }
 
+// =====================================
+// GAME CONTROLS
+// =====================================
+
 function undoMove() {
-
   if (computerThinking) return;
-
   if (game.history().length === 0) return;
 
   gameVersion++;
 
   game.undo();
 
-  // Also undo the computer's response.
-
+  // Undo the computer's previous response too.
   if (
     game.history().length > 0 &&
     game.turn() === 'b'
@@ -909,70 +691,49 @@ function undoMove() {
   }
 
   board.position(game.fen());
-
   updateStatus();
-
 }
 
 function restartGame() {
-
   gameVersion++;
-
   computerThinking = false;
-
   game.reset();
 
   board.start();
-
   updateStatus();
-
 }
 
 function flipBoard() {
-
   if (computerThinking) return;
 
   orientation =
-    orientation === 'white'
-    ? 'black'
-    : 'white';
+    orientation === 'white' ? 'black' : 'white';
 
   board.orientation(orientation);
-
 }
 
 function changeDifficulty() {
-
   difficulty = Number(
     document.getElementById('difficulty').value
   );
-
 }
 
-// CREATE BOARD
+// =====================================
+// CREATE THE CHESSBOARD
+// =====================================
 
 board = Chessboard('chessboard', {
-
-  position: 'start',
-
-  draggable: true,
-
-  orientation: 'white',
-
-  pieceTheme:
-    'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
-
-  onDragStart: onDragStart,
-
-  onDrop: onDrop,
-
-  onSnapEnd: onSnapEnd
-
+  position:'start',
+  draggable:true,
+  orientation:'white',
+  pieceTheme:pieceTheme,
+  onDragStart:onDragStart,
+  onDrop:onDrop,
+  onSnapEnd:onSnapEnd
 });
 
-// RESIZE BOARD
-
-$(window).on('resize', function() {
+// Responsive board
+$(window).on('resize',function() {
   board.resize();
 });
 
